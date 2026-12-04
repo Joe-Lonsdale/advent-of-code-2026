@@ -1,15 +1,48 @@
 import math
 
-# filename = "input.txt"
-filename = "test_input.txt"
+filename = "input.txt"
+# filename = "test_input.txt"
 
 file = open(filename, "r")
 
+def is_repeating(input, length):
+    sections = []
+    pattern = [l for l in input[0:length]]
+    i = 0
+    while i < len(input):
+        sections.append(input[i:i+length])
+        i+=length
+
+    for section in sections:
+        for i,letter in enumerate(section):
+            if letter == '?' or letter == pattern[i]: continue
+            if pattern[i] == '?': 
+                pattern[i] = letter
+                continue
+            return False
+    
+    return True
+
+
 def part_1(input):
-    return input
+    total = 0
+    for i in input:
+        for l in range(1, len(i)+1):
+            if(is_repeating(i, l)):
+                total += l
+                break
+
+    return total
 
 def part_2(input):
-    return input
+    barcode = ""
+    for i in input:
+        barcode += i
+    print(barcode)
+
+    for l in range(1, len(barcode)+1):
+        if(is_repeating(barcode, l)):
+            return l
 
 
 def main():
